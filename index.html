@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio | Đỗ Thị Hằng</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --accent: #2563eb;
+      --accent-light: #dbeafe;
+      --text: #18181b;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 16px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 6vw;
+      background: rgba(248,247,244,0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.2rem; color: var(--accent); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.92rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent); }
+
+    section { padding: 100px 6vw; max-width: 1100px; margin: 0 auto; }
+    h2.section-title {
+      font-family: 'Sora', sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700; margin-bottom: 48px; position: relative; display: inline-block;
+    }
+    h2.section-title::after {
+      content: ''; position: absolute; bottom: -8px; left: 0;
+      width: 40px; height: 3px; background: var(--accent); border-radius: 4px;
+    }
+
+    /* HERO */
+    #hero {
+      display: flex; align-items: center; gap: 60px;
+      min-height: 90vh; padding-top: 110px;
+      max-width: 1100px; margin: 0 auto; padding-left: 6vw; padding-right: 6vw;
+    }
+    .hero-text { flex: 1; }
+    .hero-badge {
+      display: inline-block; background: var(--accent-light); color: var(--accent);
+      font-size: 0.82rem; font-weight: 600; padding: 6px 14px; border-radius: 99px; margin-bottom: 20px;
+    }
+    .hero-text h1 {
+      font-family: 'Sora', sans-serif; font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 700; line-height: 1.15; letter-spacing: -1px; margin-bottom: 20px;
+    }
+    .hero-text h1 span { color: var(--accent); }
+    .hero-text p { font-size: 1.08rem; color: var(--muted); max-width: 480px; margin-bottom: 36px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px; border-radius: 99px; font-size: 0.95rem; font-weight: 600;
+      text-decoration: none; cursor: pointer; transition: all .2s; border: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,99,235,0.3); }
+    .btn-outline { border: 1.5px solid var(--border) !important; color: var(--text); background: var(--surface); }
+    .btn-outline:hover { border-color: var(--accent) !important; color: var(--accent); transform: translateY(-2px); }
+    .hero-avatar {
+      width: 280px; height: 280px; flex-shrink: 0; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-light) 0%, #e0e7ff 100%);
+      display: flex; align-items: center; justify-content: center; font-size: 7rem;
+      box-shadow: 0 24px 60px rgba(37,99,235,0.15); position: relative;
+    }
+    .hero-avatar::before {
+      content: ''; position: absolute; inset: -8px; border-radius: 50%;
+      border: 2px dashed rgba(37,99,235,0.25); animation: spin 20s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .about-card { background: var(--surface); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+    .about-card h3 { font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 12px; }
+    .about-card p { color: var(--muted); font-size: 0.95rem; }
+    .stat-row { display: flex; gap: 24px; margin-top: 28px; }
+    .stat .num { font-family: 'Sora', sans-serif; font-size: 2rem; font-weight: 700; color: var(--accent); }
+    .stat .label { font-size: 0.78rem; color: var(--muted); }
+
+    /* SKILLS */
+    .skills-categories { display: flex; flex-direction: column; gap: 32px; }
+    .skill-cat-title {
+      font-family: 'Sora', sans-serif; font-size: 0.8rem; font-weight: 600;
+      color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-tag {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 9px 16px; font-size: 0.88rem; font-weight: 500;
+      display: flex; align-items: center; gap: 8px; transition: all .2s;
+    }
+    .skill-tag:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .skill-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 24px; }
+    .project-card {
+      background: var(--surface); border-radius: var(--radius); border: 1.5px solid var(--border);
+      padding: 28px; box-shadow: var(--shadow); transition: all .25s;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .project-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 12px 40px rgba(37,99,235,0.12); }
+    .project-header { display: flex; align-items: center; gap: 14px; }
+    .project-icon {
+      width: 48px; height: 48px; border-radius: 12px; background: var(--accent-light);
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;
+    }
+    .project-card h3 { font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+    .project-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .project-card > p { font-size: 0.9rem; color: var(--muted); flex: 1; }
+    .project-results {
+      background: var(--bg); border-radius: 10px; padding: 12px 16px;
+      display: flex; gap: 16px; flex-wrap: wrap;
+    }
+    .result-item { text-align: center; flex: 1; min-width: 60px; }
+    .result-num { font-family: 'Sora', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--accent); }
+    .result-label { font-size: 0.7rem; color: var(--muted); }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .project-tag { background: var(--accent-light); color: var(--accent); font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 99px; }
+
+    /* EXPERIENCE */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 0; width: 2px; background: var(--border); border-radius: 2px; }
+    .timeline-item { position: relative; margin-bottom: 40px; }
+    .timeline-item::before {
+      content: ''; position: absolute; left: -34px; top: 6px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent); border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--accent);
+    }
+    .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .timeline-role { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 1rem; }
+    .timeline-company { color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+    .timeline-date { font-size: 0.82rem; color: var(--muted); background: var(--accent-light); padding: 3px 10px; border-radius: 99px; }
+    .timeline-desc { font-size: 0.92rem; color: var(--muted); }
+
+    /* CONTACT */
+    .contact-wrapper {
+      background: var(--surface); border-radius: var(--radius); padding: 48px;
+      box-shadow: var(--shadow); border: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+    }
+    .contact-info h3 { font-family: 'Sora', sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 12px; }
+    .contact-info p { color: var(--muted); margin-bottom: 28px; }
+    .contact-links { display: flex; flex-direction: column; gap: 14px; }
+    .contact-link {
+      display: flex; align-items: center; gap: 12px; text-decoration: none;
+      color: var(--text); font-weight: 500; font-size: 0.95rem;
+      padding: 12px 16px; border-radius: 10px; border: 1.5px solid var(--border); transition: all .2s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .contact-form input, .contact-form textarea {
+      width: 100%; padding: 13px 16px; border: 1.5px solid var(--border); border-radius: 10px;
+      font-family: inherit; font-size: 0.95rem; background: var(--bg); color: var(--text);
+      outline: none; transition: border .2s; resize: vertical;
+    }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); }
+    .contact-form textarea { min-height: 120px; }
+
+    footer { text-align: center; padding: 32px 6vw; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 768px) {
+      #hero { flex-direction: column-reverse; text-align: center; gap: 36px; min-height: auto; padding-top: 100px; }
+      .hero-text p { max-width: 100%; }
+      .hero-btns { justify-content: center; }
+      .hero-avatar { width: 180px; height: 180px; font-size: 4.5rem; }
+      .about-grid, .contact-wrapper { grid-template-columns: 1fr; }
+      .contact-wrapper { padding: 28px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">✦ Đỗ Thị Hằng</div>
+  <ul class="nav-links">
+    <li><a href="#about">Giới thiệu</a></li>
+    <li><a href="#skills">Kỹ năng</a></li>
+    <li><a href="#projects">Dự án</a></li>
+    <li><a href="#experience">Kinh nghiệm</a></li>
+    <li><a href="#contact">Liên hệ</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-text fade-in">
+    <span class="hero-badge">👋 Xin chào, mình là</span>
+    <h1>Đỗ Thị Hằng<br/><span>Digital Marketer</span></h1>
+    <p>Mình giúp các thương hiệu Health & Beauty tăng trưởng doanh thu qua chiến lược marketing đa kênh — từ content, paid ads đến SEO và CRM.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">Xem dự án →</a>
+      <a href="#contact" class="btn btn-outline">Liên hệ mình</a>
+    </div>
+  </div>
+  <div class="hero-avatar fade-in">📣</div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">Giới thiệu</h2>
+  <div class="about-grid">
+    <div class="about-card fade-in">
+      <h3>🙋 Về mình</h3>
+      <p>Mình là một Digital Marketer với đam mê xây dựng thương hiệu và tăng trưởng doanh thu cho các nhãn hàng trong lĩnh vực Health & Beauty. Mình có kinh nghiệm triển khai các chiến dịch đa kênh — từ content marketing, paid media đến influencer và email automation.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="num">3+</div><div class="label">Năm kinh nghiệm</div></div>
+        <div class="stat"><div class="num">10+</div><div class="label">Dự án đã làm</div></div>
+        <div class="stat"><div class="num">5+</div><div class="label">Nhãn hàng</div></div>
+      </div>
+    </div>
+    <div class="about-card fade-in">
+      <h3>🎯 Mục tiêu</h3>
+      <p>Mình muốn trở thành một Growth Marketer toàn diện — có khả năng dẫn dắt chiến lược marketing từ đầu đến cuối cho các thương hiệu D2C trong ngành sức khỏe và làm đẹp tại Việt Nam và Đông Nam Á.</p>
+      <br/>
+      <h3>🌿 Ngoài công việc</h3>
+      <p>Mình thích theo dõi xu hướng beauty & wellness toàn cầu, đọc sách về tâm lý học người tiêu dùng và chia sẻ kiến thức marketing qua blog cá nhân.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="section-title">Kỹ năng & Công cụ</h2>
+  <div class="skills-categories">
+    <div class="fade-in">
+      <div class="skill-cat-title">📣 Paid Media & Advertising</div>
+      <div class="skills-grid">
+        <div class="skill-tag"><span class="dot"></span>Facebook & Instagram Ads</div>
+        <div class="skill-tag"><span class="dot"></span>Google Ads (Search, Display, Shopping)</div>
+        <div class="skill-tag"><span class="dot"></span>TikTok Ads</div>
+        <div class="skill-tag"><span class="dot"></span>YouTube Ads</div>
+        <div class="skill-tag"><span class="dot"></span>Retargeting & Lookalike Audience</div>
+      </div>
+    </div>
+    <div class="fade-in">
+      <div class="skill-cat-title">✍️ Content & SEO</div>
+      <div class="skills-grid">
+        <div class="skill-tag"><span class="dot"></span>Content Strategy</div>
+        <div class="skill-tag"><span class="dot"></span>SEO On-page & Off-page</div>
+        <div class="skill-tag"><span class="dot"></span>Copywriting & Storytelling</div>
+        <div class="skill-tag"><span class="dot"></span>Social Media Management</div>
+        <div class="skill-tag"><span class="dot"></span>Influencer / KOL / KOC Marketing</div>
+      </div>
+    </div>
+    <div class="fade-in">
+      <div class="skill-cat-title">📊 Analytics & CRM</div>
+      <div class="skills-grid">
+        <div class="skill-tag"><span class="dot"></span>Google Analytics 4</div>
+        <div class="skill-tag"><span class="dot"></span>Meta Business Suite</div>
+        <div class="skill-tag"><span class="dot"></span>Email Marketing (Mailchimp, Klaviyo)</div>
+        <div class="skill-tag"><span class="dot"></span>Marketing Automation & CRM</div>
+        <div class="skill-tag"><span class="dot"></span>A/B Testing & CRO</div>
+        <div class="skill-tag"><span class="dot"></span>Looker Studio / Data Studio</div>
+      </div>
+    </div>
+    <div class="fade-in">
+      <div class="skill-cat-title">🛒 E-commerce & Platforms</div>
+      <div class="skills-grid">
+        <div class="skill-tag"><span class="dot"></span>Shopee & Lazada Ads</div>
+        <div class="skill-tag"><span class="dot"></span>TikTok Shop</div>
+        <div class="skill-tag"><span class="dot"></span>Shopify</div>
+        <div class="skill-tag"><span class="dot"></span>Landing Page Optimization</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title">Dự án nổi bật</h2>
+  <div class="projects-grid">
+
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <div class="project-icon">🌿</div>
+        <div>
+          <h3>Chiến dịch ra mắt thương hiệu Skincare thuần chay</h3>
+          <div class="project-sub">Vai trò: Digital Marketing Lead</div>
+        </div>
+      </div>
+      <p>Lên kế hoạch và thực thi toàn bộ chiến dịch go-to-market cho dòng skincare organic mới. Phối hợp influencer, paid ads đa kênh và content SEO để tạo nhận thức thương hiệu và thúc đẩy doanh số trong 3 tháng đầu ra mắt.</p>
+      <div class="project-results">
+        <div class="result-item"><div class="result-num">320%</div><div class="result-label">ROI quảng cáo</div></div>
+        <div class="result-item"><div class="result-num">50K+</div><div class="result-label">Đơn hàng T1</div></div>
+        <div class="result-item"><div class="result-num">4.8x</div><div class="result-label">ROAS Facebook</div></div>
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">Facebook Ads</span>
+        <span class="project-tag">Influencer</span>
+        <span class="project-tag">SEO Content</span>
+        <span class="project-tag">TikTok</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <div class="project-icon">💊</div>
+        <div>
+          <h3>Growth Campaign cho thương hiệu Thực phẩm chức năng</h3>
+          <div class="project-sub">Vai trò: Performance Marketing Specialist</div>
+        </div>
+      </div>
+      <p>Xây dựng và tối ưu hệ thống quảng cáo Google & Meta cho thương hiệu TPCN nhắm vào phụ nữ 25–45. Ứng dụng A/B testing liên tục để cải thiện tỷ lệ chuyển đổi và giảm chi phí mỗi đơn hàng.</p>
+      <div class="project-results">
+        <div class="result-item"><div class="result-num">-42%</div><div class="result-label">Cost per Order</div></div>
+        <div class="result-item"><div class="result-num">2.1x</div><div class="result-label">Conversion Rate</div></div>
+        <div class="result-item"><div class="result-num">180%</div><div class="result-label">Doanh thu QoQ</div></div>
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">Google Ads</span>
+        <span class="project-tag">Meta Ads</span>
+        <span class="project-tag">A/B Testing</span>
+        <span class="project-tag">CRO</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <div class="project-icon">💅</div>
+        <div>
+          <h3>Xây dựng kênh TikTok & TikTok Shop cho thương hiệu Mỹ phẩm</h3>
+          <div class="project-sub">Vai trò: Social Media & Content Strategist</div>
+        </div>
+      </div>
+      <p>Phát triển kênh TikTok từ 0 cho một thương hiệu mỹ phẩm nội địa — xây dựng content plan, quản lý collab KOC, chạy TikTok Ads và tối ưu TikTok Shop để tăng doanh thu bền vững.</p>
+      <div class="project-results">
+        <div class="result-item"><div class="result-num">120K</div><div class="result-label">Followers / 6T</div></div>
+        <div class="result-item"><div class="result-num">35M+</div><div class="result-label">Lượt xem</div></div>
+        <div class="result-item"><div class="result-num">500%</div><div class="result-label">Doanh thu Shop</div></div>
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">TikTok Ads</span>
+        <span class="project-tag">TikTok Shop</span>
+        <span class="project-tag">KOC Management</span>
+        <span class="project-tag">Content Strategy</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="experience">
+  <h2 class="section-title">Kinh nghiệm làm việc</h2>
+  <div class="timeline">
+    <div class="timeline-item fade-in">
+      <div class="timeline-header">
+        <div>
+          <div class="timeline-role">[Chức danh hiện tại]</div>
+          <div class="timeline-company">[Tên công ty]</div>
+        </div>
+        <span class="timeline-date">Tháng 1/2023 – Hiện tại</span>
+      </div>
+      <p class="timeline-desc">[Mô tả công việc và thành tựu nổi bật. Ví dụ: "Phụ trách toàn bộ chiến lược digital marketing cho 3 nhãn hàng, quản lý ngân sách quảng cáo hàng tháng 200 triệu đồng và tăng trưởng doanh thu 150% trong năm 2023."]</p>
+    </div>
+    <div class="timeline-item fade-in">
+      <div class="timeline-header">
+        <div>
+          <div class="timeline-role">[Chức danh trước đó]</div>
+          <div class="timeline-company">[Tên công ty]</div>
+        </div>
+        <span class="timeline-date">Tháng 6/2021 – Tháng 12/2022</span>
+      </div>
+      <p class="timeline-desc">[Mô tả công việc và thành tựu. Nên thêm số liệu cụ thể nếu có.]</p>
+    </div>
+    <div class="timeline-item fade-in">
+      <div class="timeline-header">
+        <div>
+          <div class="timeline-role">[Intern / Fresher]</div>
+          <div class="timeline-company">[Tên công ty]</div>
+        </div>
+        <span class="timeline-date">Tháng 1/2020 – Tháng 5/2021</span>
+      </div>
+      <p class="timeline-desc">[Mô tả công việc đầu tiên hoặc thực tập.]</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Liên hệ</h2>
+  <div class="contact-wrapper fade-in">
+    <div class="contact-info">
+      <h3>Hãy kết nối với mình 👋</h3>
+      <p>Mình luôn sẵn sàng cho các cơ hội hợp tác, trao đổi về chiến lược marketing hoặc đơn giản là một cuộc trò chuyện về ngành!</p>
+      <div class="contact-links">
+        <a href="mailto:your@email.com" class="contact-link"><span>📧</span> your@email.com</a>
+        <a href="https://linkedin.com/in/yourprofile" target="_blank" class="contact-link"><span>💼</span> LinkedIn</a>
+        <a href="https://github.com/yourusername" target="_blank" class="contact-link"><span>🐙</span> GitHub</a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <input type="text" placeholder="Tên của bạn" />
+      <input type="email" placeholder="Email của bạn" />
+      <textarea placeholder="Tin nhắn..."></textarea>
+      <button class="btn btn-primary" style="justify-content:center;">Gửi tin nhắn ✉️</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Thiết kế & xây dựng bởi <strong>Đỗ Thị Hằng</strong> · 2025</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
